@@ -74,7 +74,7 @@ String isTokenSendedServer()
 void setClientId(String clientId)
 ```
 
-다른 앱 위에 표시 권한이 없어 알림으로 표시할 때의 알림 아이콘과 발신자명을 정합니다. 운영 담당자가 안내한 값(`POPCON`, `MART`, `HM`)만 쓰며, 설정하지 않으면 `POPCON`으로 표시됩니다. 초기화 전에 호출합니다.
+다른 앱 위에 표시 권한이 없어 알림으로 표시할 때의 알림 아이콘과 발신자명을 정합니다. 운영 담당자가 안내한 값(`POPCON`, `MART`, `HM`)만 쓰며 설정하지 않으면 `POPCON`으로 표시됩니다. 초기화 전에 호출합니다.
 
 ## 콜백
 
@@ -109,7 +109,7 @@ public interface AutoPopupCallbackListener {
 
 | 상황 | 결과 |
 |---|---|
-| 수신 동의 철회 등으로 SDK가 꺼짐 | `autoPopupFail(3105)` |
+| 수신 동의 철회 등으로 SDK가 꺼짐 | `autoPopupFail(3108)` |
 | 다른 앱 위에 표시 권한 없음 | 오류 아님. 알림으로 표시하고 `autoPopupSuccess(link)` |
 | 관리자에 등록되지 않은 패키지명 | 오류 코드로 알 수 없음. 관리자 연동 상태로 확인 |
 
@@ -119,10 +119,9 @@ public interface AutoPopupCallbackListener {
 |---:|---|---|
 | 0 | 성공 | |
 | 1104 | 네트워크 연결 없음 | 네트워크 상태 |
-| 3105 | 원격 설정 또는 켜짐 상태가 꺼져 있음 | 동의·`enableAutoPopup()` 호출 |
 | 3106 | 원격 설정 받기 실패 | 네트워크, Firebase 설정 |
 | 3107 | Firebase 초기화, 원격 설정 초기화 또는 서버 등록 실패 | Firebase 설정, 서버 통신 |
-| 3108 | 사용자 켜짐 값이 꺼짐 | `enableAutoPopup()` 호출 여부 |
+| 3108 | SDK가 켜지지 않음 | 수신 동의 후 `enableAutoPopup()` 호출 여부 |
 | 3201 | Firebase Messaging 클래스 없음 | Firebase Messaging 의존성 |
 | 3202 | Firebase Messaging 함수 없음 | Firebase Messaging 버전 충돌 |
 | 3203 | 토큰 받기 실패(ExecutionException) | Firebase 설정, 네트워크 |

@@ -47,7 +47,7 @@
 * `settings.gradle`에 `https://icubenetworks.github.io/autopopup-sdk-android/maven` 저장소가 있는지 확인합니다. → [의존성 추가하기](integrate/install-and-init.md)
 * 예전 GitHub Packages 주소(`maven.pkg.github.com`)를 쓰고 있다면 위 주소로 바꿉니다. 이 주소는 토큰이 필요 없습니다.
 
-### 초기화가 3108 또는 3105로 실패
+### 초기화가 3108로 실패
 
 SDK가 켜지지 않은 상태입니다. 동의한 시점에 `enableAutoPopup()`을 호출했는지 확인합니다. `autoPopupInit()`만 호출하면 꺼진 상태일 수 있습니다.
 
