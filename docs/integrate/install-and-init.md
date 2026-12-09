@@ -40,7 +40,7 @@ dependencyResolutionManagement {
 
 ```gradle
 dependencies {
-    implementation 'com.icubeon:autopopup-sdk:1.1.1'
+    implementation 'com.icubeon:autopopup-sdk:1.1.3'
 
     implementation platform('com.google.firebase:firebase-bom:33.16.0')
     implementation 'com.google.firebase:firebase-messaging'
@@ -51,7 +51,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("com.icubeon:autopopup-sdk:1.1.1")
+    implementation("com.icubeon:autopopup-sdk:1.1.3")
 
     implementation(platform("com.google.firebase:firebase-bom:33.16.0"))
     implementation("com.google.firebase:firebase-messaging")
@@ -130,6 +130,8 @@ SDK에 필요한 권한과 내부 구성 요소는 SDK 매니페스트에 들어
 > [!WARNING]
 > 광고 ID 권한(`AD_ID`)을 `tools:node="remove"` 등으로 빼면 광고 ID를 받을 수 없습니다. 이때 SDK는 다른 앱과 공유하는 자체 식별자로 대신 등록합니다. 병합 매니페스트에서 `AD_ID`가 빠지지 않았는지 확인합니다.
 
+알림 표시줄 아이콘은 매니페스트에 지정합니다. 아래 [알림 표시 정보 설정하기](#알림-표시-정보-설정하기-선택)를 참고합니다.
+
 전화번호 권한, 배터리 최적화 예외처럼 앱에 따라 넣는 설정은 [추가 설정](extra-settings.md)에 있습니다.
 
 ## SDK 초기화
@@ -172,7 +174,7 @@ AutoPopupManager.getInstance(getApplicationContext())
 
 #### 2. 앱이 시작될 때 `autoPopupInit()`으로 다시 초기화합니다.
 
-`Application.onCreate()` 또는 첫 화면에서 한 번 호출합니다. SDK가 켜진 상태일 때만 진행되며, 푸시 토큰이 아직 서버에 등록되지 않았으면 다시 등록합니다. 권한을 다시 받은 뒤에도 호출할 수 있습니다.
+`Application.onCreate()` 또는 첫 화면에서 한 번 호출합니다. SDK가 켜진 상태일 때만 진행되며, 푸시 토큰을 서버에 다시 등록합니다(SDK 1.1.3부터 호출할 때마다 등록). 권한을 다시 받은 뒤에도 호출할 수 있습니다.
 
 ```kotlin
 AutoPopupManager.getInstance(applicationContext).autoPopupInit(listener)
@@ -192,8 +194,28 @@ AutoPopupManager.getInstance(applicationContext).disableAutoPopup()
 
 ### 알림 표시 정보 설정하기 (선택)
 
-다른 앱 위에 표시 권한이 없어 팝콘메시지를 알림으로 받을 때, 알림 아이콘과 발신자명은 `setClientId()` 값으로 정해집니다. 운영 담당자가 값을 안내한 경우에만 초기화 전에 설정합니다. 설정하지 않으면 POPCON 아이콘과 발신자명으로 표시됩니다.
+팝콘메시지 알림의 알림 표시줄 아이콘은 앱 매니페스트의 meta-data로 지정합니다. 지정하지 않으면 앱 런처 아이콘이 쓰입니다. (SDK 1.1.3부터)
+
+**AndroidManifest.xml**
+
+```xml
+<application>
+    <meta-data
+        android:name="com.icubeon.autopopup.notification_icon"
+        android:resource="@drawable/ic_stat_popcon" />
+</application>
+```
+
+> [!NOTE]
+> 알림 표시줄 아이콘은 모양(투명도)만 쓰이고 흰색으로 칠해집니다. 런처 아이콘처럼 배경이 채워진 이미지는 흰 사각형으로 보이므로, 흰색 단색에 배경이 투명한 아이콘을 지정합니다. FCM 알림 기본 아이콘(`default_notification_icon`)으로 쓰는 아이콘이 있다면 같은 것을 써도 됩니다.
+
+발신자명과 발신자 이미지는 팝콘메시지에 담긴 값으로 표시합니다. 발신자 이미지가 있으면 대화형 알림으로 표시하고, 카드 왼쪽 위 로고에도 씁니다. 발신자명이 없으면 앱 이름을 쓰고, 발신자 이미지가 없으면 이미지 없이 표시합니다.
+
+`setClientId()`는 카드 아래 수신 거부 안내 문구를 고르는 값입니다. 운영 담당자가 값을 안내한 경우에만 초기화 전에 설정합니다. 설정하지 않으면 POPCON 문구로 표시됩니다.
 
 ```kotlin
 AutoPopupManager.getInstance(applicationContext).setClientId("POPCON")
 ```
+
+> [!NOTE]
+> SDK 1.1.1 이하에서는 `setClientId()` 값으로 알림 아이콘과 발신자명을 정했습니다.

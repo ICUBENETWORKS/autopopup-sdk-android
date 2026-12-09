@@ -25,7 +25,7 @@ maven("https://icubenetworks.github.io/autopopup-sdk-android/maven")
 #### 2. 의존성 버전을 바꿉니다.
 
 ```gradle
-implementation 'com.icubeon:autopopup-sdk:1.1.1'
+implementation 'com.icubeon:autopopup-sdk:1.1.3'
 ```
 
 #### 3. SDK 때문에 넣어 둔 라이브러리를 정리합니다.
@@ -38,7 +38,12 @@ SDK를 AAR 파일로 넣으면서 Retrofit, Glide, Lottie 등을 앱에 직접 �
 
 ## 버전별로 바꿔야 하는 코드
 
-1.0.6부터 1.1.1까지 바꿔야 하는 코드는 없습니다.
+1.0.6부터 1.1.3까지 반드시 바꿔야 하는 코드는 없습니다. 버전별로 아래를 확인합니다.
+
+### 1.1.3으로 올릴 때
+
+* 알림 아이콘이 `setClientId()` 값 대신 앱 매니페스트의 meta-data로 정해지고, 지정하지 않으면 앱 런처 아이콘이 쓰입니다. 알림 표시줄에서 흰 사각형으로 보이지 않도록 아이콘을 지정합니다. → [알림 표시 정보 설정하기](../integrate/install-and-init.md#알림-표시-정보-설정하기-선택)
+* SDK가 꺼진 상태에서 팝콘메시지를 받으면 `autoPopupFail()`에 `3105` 대신 `3108`이 전달됩니다. `3105`로 분기하는 코드가 있으면 `3108`로 바꿉니다.
 
 ## 지원 기간
 

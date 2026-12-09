@@ -1,6 +1,6 @@
 # 8. API 레퍼런스
 
-SDK 1.1.1 기준입니다. 클래스는 모두 `com.icubeon.autopopup` 패키지에 있습니다.
+SDK 1.1.3 기준입니다. 클래스는 모두 `com.icubeon.autopopup` 패키지에 있습니다.
 
 ## AutoPopupManager
 
@@ -26,7 +26,7 @@ SDK를 켜고 초기화와 서버 등록을 합니다. 수신 동의와 권한�
 void autoPopupInit(AutoPopupCompleteListener listener)
 ```
 
-켜진 상태일 때 다시 초기화합니다. 푸시 토큰이 아직 서버에 등록되지 않았으면 다시 등록합니다. 앱이 시작될 때나 권한을 다시 받은 뒤 호출합니다.
+켜진 상태일 때 다시 초기화하고 푸시 토큰을 서버에 다시 등록합니다(SDK 1.1.3부터 호출할 때마다 등록). 꺼진 상태이면 `onFailureListener(3108)`이 호출됩니다. 앱이 시작될 때나 권한을 다시 받은 뒤 호출합니다.
 
 ### disableAutoPopup()
 
@@ -74,7 +74,9 @@ String isTokenSendedServer()
 void setClientId(String clientId)
 ```
 
-다른 앱 위에 표시 권한이 없어 알림으로 표시할 때의 알림 아이콘과 발신자명을 정합니다. 운영 담당자가 안내한 값(`POPCON`, `MART`, `HM`)만 쓰며 설정하지 않으면 `POPCON`으로 표시됩니다. 초기화 전에 호출합니다.
+카드 아래 수신 거부 안내 문구를 정합니다. 운영 담당자가 안내한 값(`POPCON`, `MART`)만 쓰며 설정하지 않으면 `POPCON` 문구로 표시됩니다. 초기화 전에 호출합니다.
+
+알림 아이콘은 앱 매니페스트의 meta-data로, 발신자명은 팝콘메시지에 담긴 값으로 정합니다. → [알림 표시 정보 설정하기](../integrate/install-and-init.md#알림-표시-정보-설정하기-선택) SDK 1.1.1 이하에서는 이 값으로 알림 아이콘과 발신자명을 정했습니다.
 
 ## 콜백
 
