@@ -40,7 +40,7 @@ dependencyResolutionManagement {
 
 ```gradle
 dependencies {
-    implementation 'com.icubeon:autopopup-sdk:1.1.3'
+    implementation 'com.icubeon:autopopup-sdk:1.2.0'
 
     implementation platform('com.google.firebase:firebase-bom:33.16.0')
     implementation 'com.google.firebase:firebase-messaging'
@@ -51,7 +51,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("com.icubeon:autopopup-sdk:1.1.3")
+    implementation("com.icubeon:autopopup-sdk:1.2.0")
 
     implementation(platform("com.google.firebase:firebase-bom:33.16.0"))
     implementation("com.google.firebase:firebase-messaging")
@@ -125,7 +125,7 @@ SDK에 필요한 권한과 내부 구성 요소는 SDK 매니페스트에 들어
 
 * 권한: 인터넷, 네트워크 상태, 알림(`POST_NOTIFICATIONS`), 다른 앱 위에 표시(`SYSTEM_ALERT_WINDOW`), 광고 ID(`com.google.android.gms.permission.AD_ID`)
 * 팝콘메시지 표시 서비스
-* 같은 기기에서 POPCON SDK를 넣은 다른 앱과 기기 식별자를 주고받는 리시버(`com.icubeon.autopopup.AppIdQueryReceiver`)와 패키지 조회 선언(`<queries>`)
+* 같은 기기에서 POPCON SDK를 넣은 다른 앱과 기기 식별자를 주고받는 리시버(`com.icubeon.autopopup.device.AppIdQueryReceiver`)와 패키지 조회 선언(`<queries>`)
 
 > [!WARNING]
 > 광고 ID 권한(`AD_ID`)을 `tools:node="remove"` 등으로 빼면 광고 ID를 받을 수 없습니다. 이때 SDK는 다른 앱과 공유하는 자체 식별자로 대신 등록합니다. 병합 매니페스트에서 `AD_ID`가 빠지지 않았는지 확인합니다.
@@ -174,7 +174,7 @@ AutoPopupManager.getInstance(getApplicationContext())
 
 #### 2. 앱이 시작될 때 `autoPopupInit()`으로 다시 초기화합니다.
 
-`Application.onCreate()` 또는 첫 화면에서 한 번 호출합니다. SDK가 켜진 상태일 때만 진행되며, 푸시 토큰을 서버에 다시 등록합니다(SDK 1.1.3부터 호출할 때마다 등록). 권한을 다시 받은 뒤에도 호출할 수 있습니다.
+`Application.onCreate()` 또는 첫 화면에서 한 번 호출합니다. SDK가 켜진 상태일 때만 진행되며, 푸시 토큰을 서버에 다시 등록합니다(호출할 때마다 등록). 권한을 다시 받은 뒤에도 호출할 수 있습니다.
 
 ```kotlin
 AutoPopupManager.getInstance(applicationContext).autoPopupInit(listener)
@@ -194,7 +194,7 @@ AutoPopupManager.getInstance(applicationContext).disableAutoPopup()
 
 ### 알림 표시 정보 설정하기 (선택)
 
-팝콘메시지 알림의 알림 표시줄 아이콘은 앱 매니페스트의 meta-data로 지정합니다. 지정하지 않으면 앱 런처 아이콘이 쓰입니다. (SDK 1.1.3부터)
+팝콘메시지 알림의 알림 표시줄 아이콘은 앱 매니페스트의 meta-data로 지정합니다. 지정하지 않으면 앱 런처 아이콘이 쓰입니다.
 
 **AndroidManifest.xml**
 
@@ -216,6 +216,3 @@ AutoPopupManager.getInstance(applicationContext).disableAutoPopup()
 ```kotlin
 AutoPopupManager.getInstance(applicationContext).setClientId("POPCON")
 ```
-
-> [!NOTE]
-> SDK 1.1.1 이하에서는 `setClientId()` 값으로 알림 아이콘과 발신자명을 정했습니다.

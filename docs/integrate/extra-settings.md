@@ -11,7 +11,7 @@ SDK에 난독화 규칙이 들어 있어 일반적인 R8 설정에서는 따로 
 ```proguard
 -keep class com.icubeon.autopopup.AutoPopupManager { *; }
 -keep class com.icubeon.autopopup.Constant { *; }
--keep class com.icubeon.autopopup.AppIdQueryReceiver { *; }
+-keep class com.icubeon.autopopup.device.AppIdQueryReceiver { *; }
 -keep class com.icubeon.autopopup.model.** { *; }
 -keep class com.google.firebase.** { *; }
 -keep class com.google.android.gms.** { *; }

@@ -1,6 +1,6 @@
 # 8. API 레퍼런스
 
-SDK 1.1.3 기준입니다. 클래스는 모두 `com.icubeon.autopopup` 패키지에 있습니다.
+SDK 1.2.0 기준입니다. 클래스는 모두 `com.icubeon.autopopup` 패키지에 있습니다.
 
 ## AutoPopupManager
 
@@ -26,7 +26,7 @@ SDK를 켜고 초기화와 서버 등록을 합니다. 수신 동의와 권한�
 void autoPopupInit(AutoPopupCompleteListener listener)
 ```
 
-켜진 상태일 때 다시 초기화하고 푸시 토큰을 서버에 다시 등록합니다(SDK 1.1.3부터 호출할 때마다 등록). 꺼진 상태이면 `onFailureListener(3108)`이 호출됩니다. 앱이 시작될 때나 권한을 다시 받은 뒤 호출합니다.
+켜진 상태일 때 다시 초기화하고 푸시 토큰을 서버에 다시 등록합니다(호출할 때마다 등록). 꺼진 상태이면 `onFailureListener(3108)`이 호출됩니다. 앱이 시작될 때나 권한을 다시 받은 뒤 호출합니다.
 
 ### disableAutoPopup()
 
@@ -76,7 +76,7 @@ void setClientId(String clientId)
 
 카드 아래 수신 거부 안내 문구를 정합니다. 운영 담당자가 안내한 값(`POPCON`, `MART`)만 쓰며 설정하지 않으면 `POPCON` 문구로 표시됩니다. 초기화 전에 호출합니다.
 
-알림 아이콘은 앱 매니페스트의 meta-data로, 발신자명은 팝콘메시지에 담긴 값으로 정합니다. → [알림 표시 정보 설정하기](../integrate/install-and-init.md#알림-표시-정보-설정하기-선택) SDK 1.1.1 이하에서는 이 값으로 알림 아이콘과 발신자명을 정했습니다.
+알림 아이콘은 앱 매니페스트의 meta-data로, 발신자명은 팝콘메시지에 담긴 값으로 정합니다. → [알림 표시 정보 설정하기](../integrate/install-and-init.md#알림-표시-정보-설정하기-선택)
 
 ## 콜백
 
@@ -104,7 +104,7 @@ public interface AutoPopupCallbackListener {
 }
 ```
 
-* `autoPopupSuccess(link)`: 알림까지 처리했을 때 호출됩니다. `link`는 메시지에 지정된 링크입니다(SDK 1.1.0에서 권한이 없을 때는 첫 번째 카드의 이미지 링크).
+* `autoPopupSuccess(link)`: 알림까지 처리했을 때 호출됩니다. `link`는 메시지에 지정된 링크입니다. 아이콘 대신 알림으로 받는 경우(다른 앱 위에 표시 권한 없음, 전체화면, 유효기간 지남)에도 호출됩니다.
 * `autoPopupFail(errorCode)`: 팝콘메시지를 표시하지 않았을 때 호출됩니다.
 
 상황별로 받는 결과는 아래와 같습니다.
@@ -113,6 +113,8 @@ public interface AutoPopupCallbackListener {
 |---|---|
 | 수신 동의 철회 등으로 SDK가 꺼짐 | `autoPopupFail(3108)` |
 | 다른 앱 위에 표시 권한 없음 | 오류 아님. 알림으로 표시하고 `autoPopupSuccess(link)` |
+| 전체화면 앱을 쓰는 중(Android 11 이상) | 오류 아님. 알림으로 표시하고 `autoPopupSuccess(link)` |
+| 메시지 유효기간이 지난 뒤에 받음 | 오류 아님. 알림으로 표시하고 `autoPopupSuccess(link)` |
 | 관리자에 등록되지 않은 패키지명 | 오류 코드로 알 수 없음. 관리자 연동 상태로 확인 |
 
 ## 오류 코드
